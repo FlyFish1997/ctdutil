@@ -1,6 +1,7 @@
 ---
-name: ctdutil 表结构登记与 DDL 生成
+name: ctdutil
 description: 当任务涉及登记或设计数据库表结构、生成或校验 Oracle/GaussDB/MySQL/H2 建表 DDL、定义主键与普通/唯一索引、或导出表结构 Excel 时使用。内含 JSON 载荷契约、CLI 用法、错误码与修复流程。
+compatibility: 需要 Node.js >= 18 与 ctdutil 仓库（src/core.js）；复制到仓库外时设置 CTDUTIL_ROOT。
 ---
 
 # ctdutil：表结构登记与 DDL 生成
@@ -67,7 +68,7 @@ node skills/ctdutil/scripts/ctdutil-run.mjs --in .tmp/ctdutil-payload.json
 
 wrapper 常用参数：`--ddl-out out/emp.sql`、`--excel-out out/emp.xls`、`--ddl`（只打印 DDL）、`--json`（完整结果）、`--schema`；`--help` 查看全部。
 
-> 把 skill 复制到其他项目或全局 skills 目录时，设置 `CTDUTIL_ROOT=<ctdutil 仓库根>`，wrapper 才能定位 `src/core.js`。
+> 把 skill 复制到其他项目或全局 skills 目录时，设置 `CTDUTIL_ROOT=<ctdutil 仓库根>`，wrapper 才能定位 `src/core.js`。完整安装步骤见 `INSTALL.md`。
 
 读结果：
 
@@ -205,10 +206,11 @@ node src/cli.js --help
 
 - `references/input-contract.md`：完整输入/输出/错误码/退出码契约。
 - `references/examples.md`：四种库的完整载荷、期望 DDL、场景配方。
+- `INSTALL.md`：安装到其他 Agent、设置 `CTDUTIL_ROOT` 的说明（面向人类）。
 - `docs/AI接口契约.md`：ctdutil 仓库内的权威契约（与本 skill 同步；冲突时以它和 `src/core.js` 为准）。
 - `tests/fixtures/ok-*.json`：可直接复用的合法载荷。
 
-> 除 `references/` 外，上述路径均相对 ctdutil 仓库根目录。
+> 除 `references/` 与 `INSTALL.md` 外，上述路径均相对 ctdutil 仓库根目录。
 
 ## 维护本项目
 
