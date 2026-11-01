@@ -99,6 +99,17 @@ window.ctdutil.goToStep(5)          // 跳步（不触发校验）
 window.ctdutil.validateAll()        // 当前数据的全部错误
 ```
 
+### 4. Agent Skill
+
+仓库根目录提供 Agent Skill（`SKILL.md` 格式，OpenCode / Claude Code 等兼容）。按所用 Agent 的 skills 目录约定加载；OpenCode 可在 `opencode.json` 中用 `"skills": ["./skills"]` 指向本目录：
+
+- 入口：`skills/ctdutil/SKILL.md`
+- 契约速查：`skills/ctdutil/references/input-contract.md`
+- 载荷示例：`skills/ctdutil/references/examples.md`
+- 零依赖 wrapper：`node skills/ctdutil/scripts/ctdutil-run.mjs --in mytable.json`
+
+wrapper 默认不生成 Excel、校验失败退出码 2，并会自动定位项目根，适合 Agent 调用。
+
 ## 生成结果示例
 
 `node src/cli.js --in tests/fixtures/ok-oracle.json` 的 `ddl` 字段：
@@ -137,6 +148,8 @@ H2 分支给主键列显式写 `not null`（H2 拒绝在可空列上 `add primar
 ctdutil/
 ├── index.html                # 交付物：单文件工具页面（由模板 + 引擎生成，勿手改）
 ├── jquery.min.js             # jQuery 3.7.1（本地引用，离线可用）
+├── skills/
+│   └── ctdutil/              # 项目级 Agent Skill（工作流 + 契约 + wrapper）
 ├── package.json              # 元数据与脚本入口；无任何依赖
 ├── README.md                 # 本文件
 ├── LICENSE                   # MIT 许可
